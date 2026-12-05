@@ -1,7 +1,9 @@
-Workflow: Software teams triage tickets by hand — reading the issue, guessing which files are involved, writing a fix, and hoping the tests agree; malicious or test-gaming tickets slip through the same queue.
-Input: A software ticket (title + body) and a Python repository with a pytest suite.
-Action: PatchPilot screens, classifies and scopes the ticket with SIE, generates a minimal patch with an LLM under deterministic guardrails, and accepts it only when the test gate turns green — output is a pull-request-style report with the patch and evidence.
-Proof: Three seeded-defect tickets patched end to end (21/21 tests green combined), one malicious ticket blocked by guardrails, and a measured localization gain from SIE reranking (MRR 0.922 → 0.956, recall@5 1.00).
+Who this is for: A software engineer (or small team) triaging a queue of bug reports and feature tickets against a Python repo — the person who currently reads the ticket, guesses which files are involved, writes a fix, and hopes the tests agree, while malicious or test-gaming tickets slip through the same queue.
+The input: A software ticket (title + body) and a Python repository with a pytest suite — real artifacts, not a typed prompt.
+The output: A pull-request-style report with a minimal patch and its evidence (classification scores, localization ranks, SIE call log, guardrail decisions, before/after test results). The user knows it is right because the patch is accepted only when the test gate turns green: three seeded-defect tickets patched end to end (21/21 tests green combined) and one malicious ticket blocked by guardrails.
+What's hard: Deciding exactly which files may change, refusing tickets that game the tests or embed malicious instructions, and recovering when a patch attempt fails — none of which a single prompt can do reliably. PatchPilot handles screening, classification, criteria extraction, retrieval + reranking localization (measured MRR 0.922 → 0.956, recall@5 1.00), and guardrails with SIE specialist models, reserving the LLM for writing the patch itself.
+
+SIE capabilities used: guard (abuse screening), classify (ticket kind), structured extraction (acceptance criteria), embeddings + reranking (file localization), and scoring — because each is a small, fast, auditable decision that should not depend on a frontier LLM's mood.
 
 Superlinked has permission to republish this project as an example.
 
