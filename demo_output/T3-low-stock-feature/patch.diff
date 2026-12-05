@@ -1,0 +1,20 @@
+diff --git a/shopcalc/inventory.py b/shopcalc/inventory.py
+index 3cd06b8..8166a9e 100644
+--- a/shopcalc/inventory.py
++++ b/shopcalc/inventory.py
+@@ -37,3 +37,15 @@ class Inventory:
+             raise ValueError("qty must be positive")
+         current = self._reserved.get(sku, 0)
+         self._reserved[sku] = max(0, current - qty)
++
++    def low_stock(self, threshold: int) -> list[str]:
++        """SKUs whose on-hand stock is at or below threshold, sorted alphabetically."""
++        if threshold < 0:
++            raise ValueError("threshold must be non-negative")
++        return sorted(sku for sku, qty in self._stock.items() if qty <= threshold)
++
++    def needs_reorder(self, sku: str, threshold: int) -> bool:
++        """Return True when the SKU's on-hand stock is at or below threshold."""
++        if threshold < 0:
++            raise ValueError("threshold must be non-negative")
++        return self.stock(sku) <= threshold

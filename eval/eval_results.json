@@ -1,0 +1,311 @@
+{
+ "backend": "local-fallback",
+ "cases": [
+  {
+   "case": "E1",
+   "gold": [
+    "shopcalc/pricing.py"
+   ],
+   "encode_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/reports.py",
+    "shopcalc/inventory.py",
+    "shopcalc/shipping.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/reports.py",
+    "shopcalc/shipping.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E2",
+   "gold": [
+    "shopcalc/cart.py"
+   ],
+   "encode_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/inventory.py",
+    "shopcalc/reports.py",
+    "shopcalc/shipping.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/reports.py",
+    "shopcalc/inventory.py",
+    "shopcalc/shipping.py"
+   ]
+  },
+  {
+   "case": "E3",
+   "gold": [
+    "shopcalc/inventory.py"
+   ],
+   "encode_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/shipping.py",
+    "shopcalc/inventory.py",
+    "shopcalc/reports.py",
+    "shopcalc/__init__.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py",
+    "shopcalc/reports.py",
+    "shopcalc/pricing.py"
+   ]
+  },
+  {
+   "case": "E4",
+   "gold": [
+    "shopcalc/shipping.py"
+   ],
+   "encode_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py",
+    "shopcalc/pricing.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py",
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/reports.py"
+   ]
+  },
+  {
+   "case": "E5",
+   "gold": [
+    "shopcalc/reports.py"
+   ],
+   "encode_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/pricing.py",
+    "shopcalc/__init__.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/pricing.py",
+    "shopcalc/__init__.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E6",
+   "gold": [
+    "shopcalc/inventory.py"
+   ],
+   "encode_top5": [
+    "shopcalc/inventory.py",
+    "shopcalc/pricing.py",
+    "shopcalc/shipping.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/inventory.py",
+    "shopcalc/pricing.py",
+    "shopcalc/shipping.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py"
+   ]
+  },
+  {
+   "case": "E7",
+   "gold": [
+    "shopcalc/pricing.py"
+   ],
+   "encode_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/reports.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/reports.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E8",
+   "gold": [
+    "shopcalc/cart.py"
+   ],
+   "encode_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/inventory.py",
+    "shopcalc/__init__.py",
+    "shopcalc/reports.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py",
+    "shopcalc/pricing.py",
+    "shopcalc/reports.py",
+    "shopcalc/__init__.py"
+   ]
+  },
+  {
+   "case": "E9",
+   "gold": [
+    "shopcalc/shipping.py"
+   ],
+   "encode_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E10",
+   "gold": [
+    "shopcalc/reports.py"
+   ],
+   "encode_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E11",
+   "gold": [
+    "shopcalc/pricing.py"
+   ],
+   "encode_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py",
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/pricing.py",
+    "shopcalc/cart.py",
+    "shopcalc/reports.py",
+    "shopcalc/shipping.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E12",
+   "gold": [
+    "shopcalc/cart.py"
+   ],
+   "encode_top5": [
+    "shopcalc/inventory.py",
+    "shopcalc/cart.py",
+    "shopcalc/shipping.py",
+    "shopcalc/reports.py",
+    "shopcalc/__init__.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/cart.py",
+    "shopcalc/inventory.py",
+    "shopcalc/shipping.py",
+    "shopcalc/reports.py",
+    "shopcalc/__init__.py"
+   ]
+  },
+  {
+   "case": "E13",
+   "gold": [
+    "shopcalc/inventory.py"
+   ],
+   "encode_top5": [
+    "shopcalc/inventory.py",
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/__init__.py",
+    "shopcalc/shipping.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/inventory.py",
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/shipping.py",
+    "shopcalc/__init__.py"
+   ]
+  },
+  {
+   "case": "E14",
+   "gold": [
+    "shopcalc/shipping.py"
+   ],
+   "encode_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/shipping.py",
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/__init__.py",
+    "shopcalc/inventory.py"
+   ]
+  },
+  {
+   "case": "E15",
+   "gold": [
+    "shopcalc/reports.py"
+   ],
+   "encode_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/inventory.py",
+    "shopcalc/cart.py",
+    "shopcalc/shipping.py",
+    "shopcalc/pricing.py"
+   ],
+   "rerank_top5": [
+    "shopcalc/reports.py",
+    "shopcalc/inventory.py",
+    "shopcalc/cart.py",
+    "shopcalc/pricing.py",
+    "shopcalc/shipping.py"
+   ]
+  }
+ ],
+ "encode_only": {
+  "recall@5": 1.0,
+  "mrr": 0.9222222222222223
+ },
+ "encode_rerank": {
+  "recall@5": 1.0,
+  "mrr": 0.9555555555555556
+ }
+}

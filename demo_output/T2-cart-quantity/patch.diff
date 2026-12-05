@@ -1,0 +1,14 @@
+diff --git a/shopcalc/cart.py b/shopcalc/cart.py
+index 35eac29..2429cd2 100644
+--- a/shopcalc/cart.py
++++ b/shopcalc/cart.py
+@@ -18,7 +18,8 @@ class Cart:
+             raise ValueError("qty must be positive")
+         if unit_price < 0:
+             raise ValueError("unit_price must be non-negative")
+-        self._items[sku] = (qty, unit_price)
++        current_qty, _ = self._items.get(sku, (0, 0.0))
++        self._items[sku] = (current_qty + qty, unit_price)
+ 
+     def remove(self, sku: str, qty: int = 1) -> None:
+         """Remove ``qty`` units of ``sku``; drop the line at zero."""

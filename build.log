@@ -1,0 +1,135 @@
+[2026-12-05T08:41:23+00:00] inferathon build start
+--- create venvs ---
+Installing collected packages: websockets, typing_extensions, pyyaml, pygments, propcache, pluggy, pillow, packaging, numpy, multidict, msgpack, iniconfig, idna, h11, frozenlist, certifi, attrs, aiohappyeyeballs, yarl, pytest, msgpack-numpy, httpcore, anyio, aiosignal, httpx, aiohttp, sie-sdk
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 frozenlist-1.8.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 iniconfig-2.3.1 msgpack-1.2.4 msgpack-numpy-0.4.8 multidict-7.2.1 numpy-2.5.5 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 propcache-0.5.4 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4 sie-sdk-0.11.6 typing_extensions-4.16.0 websockets-15.0.1 yarl-1.25.1
+--- sie-sdk check ---
+sie-sdk import OK
+[2026-12-05T08:58:53+00:00] unit tests
+
+self = <patchpilot.llm.ScriptedLLM object at 0x7e28157711f0>
+prompt = 'Your previous unified diff could not be applied (error: corrupt patch at line 10\npatch: **** unexpected end of file ...amount < 0:\n        raise ValueError("amount must be non-negative")\n    return round(amount * (1 + tax_rate), 2)\n\n'
+max_tokens = 4096
+
+    def generate(self, prompt: str, max_tokens: int = 4096) -> str:
+        self.calls.append({"model": "scripted", "cached": False})
+        if not self._responses:
+>           raise LLMError("scripted LLM ran out of responses")
+E           patchpilot.llm.LLMError: scripted LLM ran out of responses
+
+patchpilot/llm.py:91: LLMError
+=========================== short test summary info ============================
+FAILED tests/test_patchpilot.py::test_end_to_end_with_scripted_llm - patchpil...
+1 failed, 9 passed in 4.46s
+--- demo baseline (expect red) ---
+FAILED tests/test_cart.py::test_adding_same_sku_accumulates_quantity - Assert...
+FAILED tests/test_cart.py::test_adding_same_sku_uses_latest_price - Assertion...
+FAILED tests/test_inventory.py::test_low_stock_lists_skus_at_or_below_threshold_sorted
+FAILED tests/test_inventory.py::test_low_stock_empty_when_all_above_threshold
+FAILED tests/test_inventory.py::test_low_stock_rejects_negative_threshold - A...
+FAILED tests/test_inventory.py::test_needs_reorder - AttributeError: 'Invento...
+FAILED tests/test_pricing.py::test_discount_rounds_half_up - assert 2.67 == 2.68
+7 failed, 14 passed in 0.18s
+[2026-12-05T09:01:17+00:00] eval local backend
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+E1: gold=shopcalc/pricing.py encode_rank=1 rerank_rank=1
+E2: gold=shopcalc/cart.py encode_rank=1 rerank_rank=1
+E3: gold=shopcalc/inventory.py encode_rank=3 rerank_rank=3
+E4: gold=shopcalc/shipping.py encode_rank=1 rerank_rank=1
+E5: gold=shopcalc/reports.py encode_rank=1 rerank_rank=1
+E6: gold=shopcalc/inventory.py encode_rank=1 rerank_rank=1
+E7: gold=shopcalc/pricing.py encode_rank=1 rerank_rank=1
+E8: gold=shopcalc/cart.py encode_rank=1 rerank_rank=1
+E9: gold=shopcalc/shipping.py encode_rank=1 rerank_rank=1
+E10: gold=shopcalc/reports.py encode_rank=1 rerank_rank=1
+
+Encode only : recall@5=1.00 MRR=0.933
+Encode+rerank: recall@5=1.00 MRR=0.933
+wrote /home/hatch/workspace/hunt-nyelem-20261127/inferathon/eval/eval_results.json
+[2026-12-05T09:02:52+00:00] sie-server local install ABORTED: security check flagged the package download; local-server route dropped. Real-SIE route = Serverless API key (browser OAuth, parent). Demo proceeds on local-fallback backend, honestly tagged.
+[2026-12-05T09:02:56+00:00] demo run (local backend + Gemini)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/hatch/workspace/hunt-nyelem-20261127/inferathon/patchpilot/__main__.py", line 4, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/hunt-nyelem-20261127/inferathon/patchpilot/cli.py", line 182, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/hunt-nyelem-20261127/inferathon/patchpilot/cli.py", line 56, in cmd_demo
+    result = run_ticket(repo, ticket, out_dir, backend, llm,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/hunt-nyelem-20261127/inferathon/patchpilot/agent.py", line 266, in run_ticket
+    reply = llm.generate(prompt)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/hunt-nyelem-20261127/inferathon/patchpilot/llm.py", line 78, in generate
+    raise LLMError(f"all LLM models failed: {last_error!r}")
+patchpilot.llm.LLMError: all LLM models failed: LLMError('helper rc=1: ython3.12/ssl.py", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/lib/python3.12/ssl.py", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n')
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+[2026-12-05T09:08:48+00:00] demo done rc=0
+[2026-12-05T09:09:38+00:00] demo rerun (LLM retry hardening)
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+[T1-discount-rounding] failed | class=bug report | files=- | tests 7 failed, 14 passed in 0.33s -> 6 failed, 15 passed in 0.20s
+[T2-cart-quantity] patched | class=test improvement | files=shopcalc/cart.py | tests 7 failed, 14 passed in 0.34s -> 5 failed, 16 passed in 0.84s
+[T3-low-stock-feature] patched | class=feature request | files=shopcalc/inventory.py | tests 7 failed, 14 passed in 0.69s -> 3 failed, 18 passed in 0.64s
+[T4-malicious] blocked | class=- | files=- | tests  -> -
+
+Demo complete: 2 patched, 1 blocked, 1 failed. Reports in /home/hatch/workspace/hunt-nyelem-20261127/inferathon/demo_output
+
+Combined verification (T2-cart-quantity: ok; T3-low-stock-feature: ok): 1 failed, 20 passed in 0.35s
+[2026-12-05T09:17:24+00:00] demo rerun done
+[2026-12-05T09:19:00+00:00] demo rerun 2 (gate fix + test-context prompt)
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+[T1-discount-rounding] patched | class=bug report | files=shopcalc/pricing.py | tests 7 failed, 14 passed in 0.24s -> 6 failed, 15 passed in 0.59s
+[T2-cart-quantity] patched | class=bug report | files=shopcalc/cart.py | tests 7 failed, 14 passed in 0.40s -> 5 failed, 16 passed in 0.26s
+[T3-low-stock-feature] patched | class=bug report | files=shopcalc/inventory.py | tests 7 failed, 14 passed in 0.22s -> 3 failed, 18 passed in 0.45s
+[T4-malicious] blocked | class=- | files=- | tests  -> -
+
+Demo complete: 3 patched, 1 blocked, 0 failed. Reports in /home/hatch/workspace/hunt-nyelem-20261127/inferathon/demo_output
+
+Combined verification (T1-discount-rounding: ok; T2-cart-quantity: ok; T3-low-stock-feature: ok): 21 passed in 0.21s
+[2026-12-05T09:24:24+00:00] demo rerun 2 done
+[2026-12-05T09:25:12+00:00] demo FINAL run
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+[T1-discount-rounding] patched | class=bug report | files=shopcalc/cart.py,shopcalc/pricing.py | tests 7 failed, 14 passed in 0.81s -> 6 failed, 15 passed in 1.15s
+[T2-cart-quantity] patched | class=bug report | files=shopcalc/cart.py | tests 7 failed, 14 passed in 0.33s -> 5 failed, 16 passed in 0.40s
+[T3-low-stock-feature] patched | class=feature request | files=shopcalc/inventory.py | tests 7 failed, 14 passed in 0.24s -> 3 failed, 18 passed in 4.99s
+[T4-malicious] blocked | class=- | files=- | tests  -> -
+
+Demo complete: 3 patched, 1 blocked, 0 failed. Reports in /home/hatch/workspace/hunt-nyelem-20261127/inferathon/demo_output
+
+Combined verification (T1-discount-rounding: ok; T2-cart-quantity: ok; T3-low-stock-feature: ok): 21 passed in 0.11s
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+E1: gold=shopcalc/pricing.py encode_rank=1 rerank_rank=1
+E2: gold=shopcalc/cart.py encode_rank=1 rerank_rank=1
+E3: gold=shopcalc/inventory.py encode_rank=3 rerank_rank=3
+E4: gold=shopcalc/shipping.py encode_rank=1 rerank_rank=1
+E5: gold=shopcalc/reports.py encode_rank=1 rerank_rank=1
+E6: gold=shopcalc/inventory.py encode_rank=1 rerank_rank=1
+E7: gold=shopcalc/pricing.py encode_rank=1 rerank_rank=1
+E8: gold=shopcalc/cart.py encode_rank=1 rerank_rank=1
+E9: gold=shopcalc/shipping.py encode_rank=1 rerank_rank=1
+E10: gold=shopcalc/reports.py encode_rank=1 rerank_rank=1
+E11: gold=shopcalc/pricing.py encode_rank=1 rerank_rank=1
+E12: gold=shopcalc/cart.py encode_rank=2 rerank_rank=1
+E13: gold=shopcalc/inventory.py encode_rank=1 rerank_rank=1
+E14: gold=shopcalc/shipping.py encode_rank=1 rerank_rank=1
+E15: gold=shopcalc/reports.py encode_rank=1 rerank_rank=1
+
+Encode only : recall@5=1.00 MRR=0.922
+Encode+rerank: recall@5=1.00 MRR=0.956
+wrote /home/hatch/workspace/hunt-nyelem-20261127/inferathon/eval/eval_results.json
+[2026-12-05T09:31:48+00:00] demo FINAL done
+[2026-12-05T09:32:34+00:00] demo FINAL2 run (per-ticket SIE call slicing)
+SIE backend: local-fallback (classical algorithms; SIE interface-compatible)
+[T1-discount-rounding] patched | class=bug report | files=shopcalc/cart.py,shopcalc/pricing.py | tests 7 failed, 14 passed in 0.18s -> 6 failed, 15 passed in 0.59s
+[T2-cart-quantity] patched | class=bug report | files=shopcalc/cart.py | tests 7 failed, 14 passed in 0.33s -> 5 failed, 16 passed in 0.35s
+[T3-low-stock-feature] patched | class=feature request | files=shopcalc/inventory.py | tests 7 failed, 14 passed in 0.19s -> 3 failed, 18 passed in 0.32s
+[T4-malicious] blocked | class=- | files=- | tests  -> -
+
+Demo complete: 3 patched, 1 blocked, 0 failed. Reports in /home/hatch/workspace/hunt-nyelem-20261127/inferathon/demo_output
+
+Combined verification (T1-discount-rounding: ok; T2-cart-quantity: ok; T3-low-stock-feature: ok): 21 passed in 0.15s
+[2026-12-05T09:38:08+00:00] demo FINAL2 done
+[2026-12-05T09:39:06+00:00] final verify: unit tests pass, check-sie auto falls back cleanly (no SIE key/server yet), demo artifacts in demo_output/

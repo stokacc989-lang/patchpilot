@@ -1,0 +1,293 @@
+{
+ "ticket_id": "T2-cart-quantity",
+ "title": "T2: Cart loses quantity when the same SKU is added twice",
+ "status": "patched",
+ "backend": "local-fallback",
+ "ticket_class": "bug report",
+ "class_scores": [
+  [
+   "bug report",
+   0.3882902280450952
+  ],
+  [
+   "test improvement",
+   0.14414934768384327
+  ],
+  [
+   "feature request",
+   0.10075161960122006
+  ],
+  [
+   "documentation",
+   0.09755753047942964
+  ],
+  [
+   "refactor",
+   0.09006817378708638
+  ],
+  [
+   "performance issue",
+   0.08384604999303186
+  ]
+ ],
+ "criteria": [
+  "Adding the same SKU twice accumulates the quantity",
+  "The most recent unit price wins for the whole line",
+  "`remove()` still drops the line when quantity reaches zero",
+  "All tests in `tests/test_cart.py` pass"
+ ],
+ "allowed_files": [
+  "shopcalc/cart.py",
+  "shopcalc/pricing.py"
+ ],
+ "baseline_summary": "7 failed, 14 passed in 0.33s",
+ "final_summary": "5 failed, 16 passed in 0.35s",
+ "changed_files": [
+  "shopcalc/cart.py"
+ ],
+ "changed_lines": 3,
+ "iterations": [
+  {
+   "attempt": 1,
+   "applied": true,
+   "apply_msg": "file-contents fallback applied",
+   "tests": "5 failed, 16 passed in 0.35s",
+   "new_failures": [],
+   "primary_failing": [],
+   "outcome": "test gate green"
+  }
+ ],
+ "guardrail_log": [
+  "ticket screening via local-pattern-guard: allowed"
+ ],
+ "sie_calls": [
+  {
+   "operation": "guard",
+   "model": "local-fallback",
+   "latency_ms": 0.1,
+   "detail": "safe"
+  },
+  {
+   "operation": "classify",
+   "model": "local-fallback",
+   "latency_ms": 150.8,
+   "detail": "top=bug report"
+  },
+  {
+   "operation": "extract",
+   "model": "local-fallback",
+   "latency_ms": 0.2,
+   "detail": "found=9"
+  },
+  {
+   "operation": "encode",
+   "model": "local-fallback",
+   "latency_ms": 33.8,
+   "detail": "n=27"
+  },
+  {
+   "operation": "encode",
+   "model": "local-fallback",
+   "latency_ms": 0.2,
+   "detail": "n=1"
+  },
+  {
+   "operation": "score",
+   "model": "local-fallback",
+   "latency_ms": 31.6,
+   "detail": "n=20"
+  }
+ ],
+ "llm_calls": [
+  {
+   "model": "gemini-3.6-flash",
+   "cached": true
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "cached": false,
+   "latency_s": 39.9,
+   "usage": {
+    "promptTokenCount": 1240,
+    "candidatesTokenCount": 498,
+    "totalTokenCount": 2918,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1240
+     }
+    ],
+    "thoughtsTokenCount": 1180,
+    "serviceTier": "standard"
+   }
+  }
+ ],
+ "duration_s": 49.0,
+ "notes": [
+  "baseline tests: 7 failed, 14 passed in 0.33s",
+  "5 pre-existing failure(s) remain from unrelated tickets: ['tests/test_inventory.py::test_low_stock_lists_skus_at_or_below_threshold_sorted', 'tests/test_inventory.py::test_low_stock_empty_when_all_above_threshold', 'tests/test_inventory.py::test_low_stock_rejects_negative_threshold', 'tests/test_inventory.py::test_needs_reorder', 'tests/test_pricing.py::test_discount_rounds_half_up']",
+  "localization vs ground truth: gold=['shopcalc/cart.py'] top5_files=['shopcalc/cart.py', 'shopcalc/pricing.py', 'shopcalc/reports.py', 'shopcalc/inventory.py', 'shopcalc/shipping.py'] hit=['shopcalc/cart.py']"
+ ],
+ "localization": [
+  {
+   "chunk": "shopcalc/cart.py::Cart.add",
+   "encode_rank": 0,
+   "encode_score": 0.4808,
+   "rerank_rank": 0,
+   "rerank_score": 76.8035,
+   "in_scope": true
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart.remove",
+   "encode_rank": 2,
+   "encode_score": 0.2945,
+   "rerank_rank": 1,
+   "rerank_score": 48.2656,
+   "in_scope": true
+  },
+  {
+   "chunk": "shopcalc/pricing.py::apply_discount",
+   "encode_rank": 16,
+   "encode_score": 0.1083,
+   "rerank_rank": 2,
+   "rerank_score": 36.9322,
+   "in_scope": true
+  },
+  {
+   "chunk": "shopcalc/pricing.py::bulk_total",
+   "encode_rank": 5,
+   "encode_score": 0.2376,
+   "rerank_rank": 3,
+   "rerank_score": 34.9662,
+   "in_scope": true
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart.quantity",
+   "encode_rank": 1,
+   "encode_score": 0.3843,
+   "rerank_rank": 4,
+   "rerank_score": 34.8835,
+   "in_scope": true
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart.total",
+   "encode_rank": 7,
+   "encode_score": 0.2242,
+   "rerank_rank": 5,
+   "rerank_score": 31.2681,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/cart.py::<module>",
+   "encode_rank": 3,
+   "encode_score": 0.2842,
+   "rerank_rank": 6,
+   "rerank_score": 30.7276,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/reports.py::sales_summary",
+   "encode_rank": 17,
+   "encode_score": 0.083,
+   "rerank_rank": 7,
+   "rerank_score": 29.8058,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/inventory.py::Inventory.set_stock",
+   "encode_rank": 10,
+   "encode_score": 0.1764,
+   "rerank_rank": 8,
+   "rerank_score": 27.1652,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/shipping.py::<module>",
+   "encode_rank": 15,
+   "encode_score": 0.1118,
+   "rerank_rank": 9,
+   "rerank_score": 26.0562,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart.__init__",
+   "encode_rank": 6,
+   "encode_score": 0.2366,
+   "rerank_rank": 10,
+   "rerank_score": 25.3787,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/__init__.py::<module>",
+   "encode_rank": 13,
+   "encode_score": 0.1416,
+   "rerank_rank": 11,
+   "rerank_score": 25.2434,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart.skus",
+   "encode_rank": 8,
+   "encode_score": 0.2014,
+   "rerank_rank": 12,
+   "rerank_score": 24.8285,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/shipping.py::shipping_cost",
+   "encode_rank": 18,
+   "encode_score": 0.0739,
+   "rerank_rank": 13,
+   "rerank_score": 23.537,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/inventory.py::Inventory.stock",
+   "encode_rank": 11,
+   "encode_score": 0.1708,
+   "rerank_rank": 14,
+   "rerank_score": 23.4087,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/inventory.py::<module>",
+   "encode_rank": 9,
+   "encode_score": 0.1841,
+   "rerank_rank": 15,
+   "rerank_score": 21.7678,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/cart.py::Cart",
+   "encode_rank": 4,
+   "encode_score": 0.2408,
+   "rerank_rank": 16,
+   "rerank_score": 21.5324,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/inventory.py::Inventory.reserve",
+   "encode_rank": 14,
+   "encode_score": 0.1185,
+   "rerank_rank": 17,
+   "rerank_score": 21.0905,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/inventory.py::Inventory.available",
+   "encode_rank": 12,
+   "encode_score": 0.1543,
+   "rerank_rank": 18,
+   "rerank_score": 19.5346,
+   "in_scope": false
+  },
+  {
+   "chunk": "shopcalc/shipping.py::is_free_shipping",
+   "encode_rank": 19,
+   "encode_score": 0.0736,
+   "rerank_rank": 19,
+   "rerank_score": 18.7609,
+   "in_scope": false
+  }
+ ]
+}
