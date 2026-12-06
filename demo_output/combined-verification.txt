@@ -3,7 +3,7 @@ T1-discount-rounding: ok
 T2-cart-quantity: ok
 T3-low-stock-feature: ok
 
-Full suite after all patches: 21 passed in 0.15s
+Full suite after all patches: 21 passed in 3.94s
 
 .....................                                                    [100%]
-21 passed in 0.15s
+21 passed in 3.94s

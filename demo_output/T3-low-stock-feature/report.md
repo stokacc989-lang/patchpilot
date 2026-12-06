@@ -2,11 +2,11 @@
 
 **Ticket:** T3: Feature — low-stock alerts for the warehouse dashboard
 **Status:** PATCHED
-**SIE backend:** `local-fallback`  |  **Duration:** 38.8s
+**SIE backend:** `local-fallback`  |  **Duration:** 340.4s
 
 ## Summary
 
-PatchPilot classified this ticket as **feature request**, localized the change to `shopcalc/inventory.py` (12 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.19s` -> final `3 failed, 18 passed in 0.32s`.
+PatchPilot classified this ticket as **feature request**, localized the change to `shopcalc/inventory.py` (12 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.51s` -> final `3 failed, 18 passed in 0.29s`.
 
 ## Ticket classification (SIE classify)
 
@@ -57,23 +57,23 @@ Files in scope for patching: `shopcalc/inventory.py`
 
 ## Test evidence
 
-- Before patch: `7 failed, 14 passed in 0.19s`
-- After patch: `3 failed, 18 passed in 0.32s`
+- Before patch: `7 failed, 14 passed in 0.51s`
+- After patch: `3 failed, 18 passed in 0.29s`
 
 ## Iteration log
 
-- Attempt 1: test gate green — 3 failed, 18 passed in 0.32s
+- Attempt 1: test gate green — 3 failed, 18 passed in 0.29s
 
 ## SIE calls in this run
 
 | Operation | Model | Latency (ms) | Detail |
 |---|---|---|---|
-| guard | `local-fallback` | 1.3 | safe |
-| classify | `local-fallback` | 9.1 | top=feature request |
-| extract | `local-fallback` | 0.3 | found=9 |
-| encode | `local-fallback` | 4.3 | n=27 |
-| encode | `local-fallback` | 0.2 | n=1 |
-| score | `local-fallback` | 4.7 | n=20 |
+| guard | `local-fallback` | 0.3 | safe |
+| classify | `local-fallback` | 1.8 | top=feature request |
+| extract | `local-fallback` | 1.0 | found=9 |
+| encode | `local-fallback` | 3.4 | n=27 |
+| encode | `local-fallback` | 1.6 | n=1 |
+| score | `local-fallback` | 12.0 | n=20 |
 
 ## Patch
 
@@ -102,6 +102,6 @@ index 3cd06b8..8166a9e 100644
 
 ## Notes
 
-- baseline tests: 7 failed, 14 passed in 0.19s
+- baseline tests: 7 failed, 14 passed in 0.51s
 - 3 pre-existing failure(s) remain from unrelated tickets: ['tests/test_cart.py::test_adding_same_sku_accumulates_quantity', 'tests/test_cart.py::test_adding_same_sku_uses_latest_price', 'tests/test_pricing.py::test_discount_rounds_half_up']
 - localization vs ground truth: gold=['shopcalc/inventory.py'] top5_files=['shopcalc/inventory.py', 'shopcalc/cart.py', 'shopcalc/shipping.py', 'shopcalc/reports.py', 'shopcalc/__init__.py'] hit=['shopcalc/inventory.py']

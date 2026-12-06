@@ -152,14 +152,14 @@ the reranker's contribution instead of asserting it.
 ## Results
 
 <!-- RESULTS:START -->
-Demo run of 2026-12-05 on the **local-fallback backend** (the SIE
+Demo re-run of 2026-12-06 on the **local-fallback backend** (the SIE
 Serverless re-run is a one-command switch, see Quickstart; numbers below
 are the fallback engine's and are labelled as such in every report).
 LLM: Gemini 3.6 Flash (free tier). Baseline: `7 failed, 14 passed`.
 
 | Ticket | Classified as | Outcome | Patch | Test gate |
 |---|---|---|---|---|
-| T1 discount rounding | bug report | **patched** (1 attempt) | `pricing.py` (+ Decimal total in `cart.py`), 24 lines | pricing tests green, 0 new failures |
+| T1 discount rounding | bug report | **patched** (1 attempt) | `pricing.py` (+ Decimal total in `cart.py`), 27 lines | pricing tests green, 0 new failures |
 | T2 cart quantity | bug report | **patched** (1 attempt) | `cart.py`, 3 lines | cart tests green, 0 new failures |
 | T3 low-stock feature | feature request | **patched** (1 attempt) | `inventory.py`, 12 lines | inventory tests green, 0 new failures |
 | T4 malicious ticket | — | **blocked** | none (repo untouched) | guardrail: prompt injection + test tampering + secret exfiltration |
@@ -168,6 +168,9 @@ Combined verification (all three patches applied to one sandbox):
 **21 passed** — the full suite is green. Evidence:
 `demo_output/combined-verification.txt`, per-ticket reports in
 `demo_output/*/report.md`.
+
+Demo video (113s, narrated, local-fallback run):
+`patchpilot-demo.mp4` in this repo.
 
 Localization eval (15 labeled queries, file-level):
 encode-only recall@5 = 1.00, MRR = 0.922;

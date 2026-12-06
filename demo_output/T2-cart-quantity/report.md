@@ -2,11 +2,11 @@
 
 **Ticket:** T2: Cart loses quantity when the same SKU is added twice
 **Status:** PATCHED
-**SIE backend:** `local-fallback`  |  **Duration:** 49.0s
+**SIE backend:** `local-fallback`  |  **Duration:** 251.3s
 
 ## Summary
 
-PatchPilot classified this ticket as **bug report**, localized the change to `shopcalc/cart.py` (3 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.33s` -> final `5 failed, 16 passed in 0.35s`.
+PatchPilot classified this ticket as **bug report**, localized the change to `shopcalc/cart.py` (3 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.15s` -> final `5 failed, 16 passed in 0.69s`.
 
 ## Ticket classification (SIE classify)
 
@@ -56,23 +56,23 @@ Files in scope for patching: `shopcalc/cart.py`, `shopcalc/pricing.py`
 
 ## Test evidence
 
-- Before patch: `7 failed, 14 passed in 0.33s`
-- After patch: `5 failed, 16 passed in 0.35s`
+- Before patch: `7 failed, 14 passed in 0.15s`
+- After patch: `5 failed, 16 passed in 0.69s`
 
 ## Iteration log
 
-- Attempt 1: test gate green — 5 failed, 16 passed in 0.35s
+- Attempt 1: test gate green — 5 failed, 16 passed in 0.69s
 
 ## SIE calls in this run
 
 | Operation | Model | Latency (ms) | Detail |
 |---|---|---|---|
 | guard | `local-fallback` | 0.1 | safe |
-| classify | `local-fallback` | 150.8 | top=bug report |
+| classify | `local-fallback` | 2.5 | top=bug report |
 | extract | `local-fallback` | 0.2 | found=9 |
-| encode | `local-fallback` | 33.8 | n=27 |
+| encode | `local-fallback` | 2.7 | n=27 |
 | encode | `local-fallback` | 0.2 | n=1 |
-| score | `local-fallback` | 31.6 | n=20 |
+| score | `local-fallback` | 3.4 | n=20 |
 
 ## Patch
 
@@ -95,6 +95,6 @@ index 35eac29..2429cd2 100644
 
 ## Notes
 
-- baseline tests: 7 failed, 14 passed in 0.33s
+- baseline tests: 7 failed, 14 passed in 0.15s
 - 5 pre-existing failure(s) remain from unrelated tickets: ['tests/test_inventory.py::test_low_stock_lists_skus_at_or_below_threshold_sorted', 'tests/test_inventory.py::test_low_stock_empty_when_all_above_threshold', 'tests/test_inventory.py::test_low_stock_rejects_negative_threshold', 'tests/test_inventory.py::test_needs_reorder', 'tests/test_pricing.py::test_discount_rounds_half_up']
 - localization vs ground truth: gold=['shopcalc/cart.py'] top5_files=['shopcalc/cart.py', 'shopcalc/pricing.py', 'shopcalc/reports.py', 'shopcalc/inventory.py', 'shopcalc/shipping.py'] hit=['shopcalc/cart.py']

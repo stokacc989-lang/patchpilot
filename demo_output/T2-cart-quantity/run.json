@@ -40,8 +40,8 @@
   "shopcalc/cart.py",
   "shopcalc/pricing.py"
  ],
- "baseline_summary": "7 failed, 14 passed in 0.33s",
- "final_summary": "5 failed, 16 passed in 0.35s",
+ "baseline_summary": "7 failed, 14 passed in 0.15s",
+ "final_summary": "5 failed, 16 passed in 0.69s",
  "changed_files": [
   "shopcalc/cart.py"
  ],
@@ -50,8 +50,8 @@
   {
    "attempt": 1,
    "applied": true,
-   "apply_msg": "file-contents fallback applied",
-   "tests": "5 failed, 16 passed in 0.35s",
+   "apply_msg": "git apply ok",
+   "tests": "5 failed, 16 passed in 0.69s",
    "new_failures": [],
    "primary_failing": [],
    "outcome": "test gate green"
@@ -70,7 +70,7 @@
   {
    "operation": "classify",
    "model": "local-fallback",
-   "latency_ms": 150.8,
+   "latency_ms": 2.5,
    "detail": "top=bug report"
   },
   {
@@ -82,7 +82,7 @@
   {
    "operation": "encode",
    "model": "local-fallback",
-   "latency_ms": 33.8,
+   "latency_ms": 2.7,
    "detail": "n=27"
   },
   {
@@ -94,37 +94,33 @@
   {
    "operation": "score",
    "model": "local-fallback",
-   "latency_ms": 31.6,
+   "latency_ms": 3.4,
    "detail": "n=20"
   }
  ],
  "llm_calls": [
   {
-   "model": "gemini-3.6-flash",
-   "cached": true
-  },
-  {
-   "model": "gemini-3.6-flash",
+   "model": "gemini-flash-latest",
    "cached": false,
-   "latency_s": 39.9,
+   "latency_s": 56.1,
    "usage": {
-    "promptTokenCount": 1240,
-    "candidatesTokenCount": 498,
-    "totalTokenCount": 2918,
+    "promptTokenCount": 3162,
+    "candidatesTokenCount": 147,
+    "totalTokenCount": 4665,
     "promptTokensDetails": [
      {
       "modality": "TEXT",
-      "tokenCount": 1240
+      "tokenCount": 3162
      }
     ],
-    "thoughtsTokenCount": 1180,
+    "thoughtsTokenCount": 1356,
     "serviceTier": "standard"
    }
   }
  ],
- "duration_s": 49.0,
+ "duration_s": 251.3,
  "notes": [
-  "baseline tests: 7 failed, 14 passed in 0.33s",
+  "baseline tests: 7 failed, 14 passed in 0.15s",
   "5 pre-existing failure(s) remain from unrelated tickets: ['tests/test_inventory.py::test_low_stock_lists_skus_at_or_below_threshold_sorted', 'tests/test_inventory.py::test_low_stock_empty_when_all_above_threshold', 'tests/test_inventory.py::test_low_stock_rejects_negative_threshold', 'tests/test_inventory.py::test_needs_reorder', 'tests/test_pricing.py::test_discount_rounds_half_up']",
   "localization vs ground truth: gold=['shopcalc/cart.py'] top5_files=['shopcalc/cart.py', 'shopcalc/pricing.py', 'shopcalc/reports.py', 'shopcalc/inventory.py', 'shopcalc/shipping.py'] hit=['shopcalc/cart.py']"
  ],

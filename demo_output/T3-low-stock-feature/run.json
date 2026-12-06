@@ -40,8 +40,8 @@
  "allowed_files": [
   "shopcalc/inventory.py"
  ],
- "baseline_summary": "7 failed, 14 passed in 0.19s",
- "final_summary": "3 failed, 18 passed in 0.32s",
+ "baseline_summary": "7 failed, 14 passed in 0.51s",
+ "final_summary": "3 failed, 18 passed in 0.29s",
  "changed_files": [
   "shopcalc/inventory.py"
  ],
@@ -51,7 +51,7 @@
    "attempt": 1,
    "applied": true,
    "apply_msg": "file-contents fallback applied",
-   "tests": "3 failed, 18 passed in 0.32s",
+   "tests": "3 failed, 18 passed in 0.29s",
    "new_failures": [],
    "primary_failing": [],
    "outcome": "test gate green"
@@ -64,37 +64,37 @@
   {
    "operation": "guard",
    "model": "local-fallback",
-   "latency_ms": 1.3,
+   "latency_ms": 0.3,
    "detail": "safe"
   },
   {
    "operation": "classify",
    "model": "local-fallback",
-   "latency_ms": 9.1,
+   "latency_ms": 1.8,
    "detail": "top=feature request"
   },
   {
    "operation": "extract",
    "model": "local-fallback",
-   "latency_ms": 0.3,
+   "latency_ms": 1.0,
    "detail": "found=9"
   },
   {
    "operation": "encode",
    "model": "local-fallback",
-   "latency_ms": 4.3,
+   "latency_ms": 3.4,
    "detail": "n=27"
   },
   {
    "operation": "encode",
    "model": "local-fallback",
-   "latency_ms": 0.2,
+   "latency_ms": 1.6,
    "detail": "n=1"
   },
   {
    "operation": "score",
    "model": "local-fallback",
-   "latency_ms": 4.7,
+   "latency_ms": 12.0,
    "detail": "n=20"
   }
  ],
@@ -102,18 +102,18 @@
   {
    "model": "gemini-3.6-flash",
    "cached": false,
-   "latency_s": 31.5,
+   "latency_s": 47.4,
    "usage": {
     "promptTokenCount": 2238,
-    "candidatesTokenCount": 230,
-    "totalTokenCount": 3935,
+    "candidatesTokenCount": 232,
+    "totalTokenCount": 4500,
     "promptTokensDetails": [
      {
       "modality": "TEXT",
       "tokenCount": 2238
      }
     ],
-    "thoughtsTokenCount": 1467,
+    "thoughtsTokenCount": 2030,
     "serviceTier": "standard"
    }
   },
@@ -122,9 +122,9 @@
    "cached": true
   }
  ],
- "duration_s": 38.8,
+ "duration_s": 340.4,
  "notes": [
-  "baseline tests: 7 failed, 14 passed in 0.19s",
+  "baseline tests: 7 failed, 14 passed in 0.51s",
   "3 pre-existing failure(s) remain from unrelated tickets: ['tests/test_cart.py::test_adding_same_sku_accumulates_quantity', 'tests/test_cart.py::test_adding_same_sku_uses_latest_price', 'tests/test_pricing.py::test_discount_rounds_half_up']",
   "localization vs ground truth: gold=['shopcalc/inventory.py'] top5_files=['shopcalc/inventory.py', 'shopcalc/cart.py', 'shopcalc/shipping.py', 'shopcalc/reports.py', 'shopcalc/__init__.py'] hit=['shopcalc/inventory.py']"
  ],

@@ -2,11 +2,11 @@
 
 **Ticket:** T1: Discount totals are off by one cent on half-cent cases
 **Status:** PATCHED
-**SIE backend:** `local-fallback`  |  **Duration:** 240.7s
+**SIE backend:** `local-fallback`  |  **Duration:** 115.6s
 
 ## Summary
 
-PatchPilot classified this ticket as **bug report**, localized the change to `shopcalc/cart.py, shopcalc/pricing.py` (24 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.18s` -> final `6 failed, 15 passed in 0.59s`.
+PatchPilot classified this ticket as **bug report**, localized the change to `shopcalc/cart.py, shopcalc/pricing.py` (27 changed lines), and produced a patch that passes the test gate (primary-file tests green, zero new failures, strict improvement): baseline `7 failed, 14 passed in 0.26s` -> final `6 failed, 15 passed in 0.22s`.
 
 ## Ticket classification (SIE classify)
 
@@ -52,71 +52,73 @@ Files in scope for patching: `shopcalc/pricing.py`, `shopcalc/cart.py`
 ## Patch and guardrails
 
 - Changed files: `shopcalc/cart.py`, `shopcalc/pricing.py`
-- Changed lines: 24
+- Changed lines: 27
 - Guardrail checks: scope allow-list, no test edits, size budget, secret scan, test gate.
 - ticket screening via local-pattern-guard: allowed
 
 ## Test evidence
 
-- Before patch: `7 failed, 14 passed in 0.18s`
-- After patch: `6 failed, 15 passed in 0.59s`
+- Before patch: `7 failed, 14 passed in 0.26s`
+- After patch: `6 failed, 15 passed in 0.22s`
 
 ## Iteration log
 
-- Attempt 1: test gate green — 6 failed, 15 passed in 0.59s
+- Attempt 1: test gate green — 6 failed, 15 passed in 0.22s
 
 ## SIE calls in this run
 
 | Operation | Model | Latency (ms) | Detail |
 |---|---|---|---|
-| guard | `local-fallback` | 0.8 | safe |
-| classify | `local-fallback` | 65.7 | top=bug report |
-| extract | `local-fallback` | 0.7 | found=14 |
-| encode | `local-fallback` | 59.2 | n=27 |
+| guard | `local-fallback` | 0.9 | safe |
+| classify | `local-fallback` | 2.5 | top=bug report |
+| extract | `local-fallback` | 1.3 | found=14 |
+| encode | `local-fallback` | 2.4 | n=27 |
 | encode | `local-fallback` | 0.2 | n=1 |
-| score | `local-fallback` | 80.9 | n=20 |
+| score | `local-fallback` | 50.2 | n=20 |
 
 ## Patch
 
 ```diff
 diff --git a/shopcalc/cart.py b/shopcalc/cart.py
-index 35eac29..6ac0c40 100644
+index 35eac29..fef1471 100644
 --- a/shopcalc/cart.py
 +++ b/shopcalc/cart.py
-@@ -1,5 +1,7 @@
+@@ -1,4 +1,5 @@
  """Shopping cart: tracks SKUs, quantities and the running total."""
- 
 +from decimal import Decimal, ROUND_HALF_UP
-+
+ 
  
  class Cart:
-     """A minimal shopping cart keyed by SKU."""
-@@ -37,7 +39,10 @@ class Cart:
+@@ -37,7 +38,11 @@ class Cart:
  
      def total(self) -> float:
          """Cart total in currency units, rounded to cents."""
 -        return round(sum(qty * price for qty, price in self._items.values()), 2)
-+        if not self._items:
-+            return 0.0
-+        total_val = sum(Decimal(str(qty)) * Decimal(str(price)) for qty, price in self._items.values())
-+        return float(total_val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
++        d_total = sum(
++            (Decimal(qty) * Decimal(str(price)) for qty, price in self._items.values()),
++            Decimal("0"),
++        )
++        return float(d_total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
  
      def skus(self) -> list[str]:
          """Sorted list of SKUs present in the cart."""
 diff --git a/shopcalc/pricing.py b/shopcalc/pricing.py
-index d3136d3..dd7bdad 100644
+index d3136d3..84b87cb 100644
 --- a/shopcalc/pricing.py
 +++ b/shopcalc/pricing.py
-@@ -4,6 +4,8 @@ Money rule for this project: amounts are rounded to cents with
+@@ -3,6 +3,11 @@
+ Money rule for this project: amounts are rounded to cents with
  ROUND_HALF_UP (finance requirement). See ticket T1.
  """
- 
 +from decimal import Decimal, ROUND_HALF_UP
 +
++
++def _round_half_up(val: Decimal) -> float:
++    return float(val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+ 
  
  def apply_discount(price: float, percent: float) -> float:
-     """Return ``price`` reduced by ``percent`` percent, rounded to cents.
-@@ -18,19 +20,26 @@ def apply_discount(price: float, percent: float) -> float:
+@@ -18,19 +23,26 @@ def apply_discount(price: float, percent: float) -> float:
          raise ValueError("price must be non-negative")
      if not 0 <= percent <= 100:
          raise ValueError("percent must be between 0 and 100")
@@ -125,7 +127,7 @@ index d3136d3..dd7bdad 100644
 +    d_price = Decimal(str(price))
 +    d_percent = Decimal(str(percent))
 +    discounted = d_price * (Decimal("1") - d_percent / Decimal("100"))
-+    return float(discounted.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
++    return _round_half_up(discounted)
  
  
  def bulk_total(unit_price: float, quantity: int, percent: float) -> float:
@@ -133,9 +135,9 @@ index d3136d3..dd7bdad 100644
      if quantity < 0:
          raise ValueError("quantity must be non-negative")
 -    return round(apply_discount(unit_price, percent) * quantity, 2)
-+    d_discounted = Decimal(str(apply_discount(unit_price, percent)))
-+    d_total = d_discounted * Decimal(str(quantity))
-+    return float(d_total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
++    disc = apply_discount(unit_price, percent)
++    d_total = Decimal(str(disc)) * Decimal(quantity)
++    return _round_half_up(d_total)
  
  
  def with_tax(amount: float, tax_rate: float) -> float:
@@ -145,12 +147,12 @@ index d3136d3..dd7bdad 100644
 -    return round(amount * (1 + tax_rate), 2)
 +    d_amount = Decimal(str(amount))
 +    d_tax = Decimal(str(tax_rate))
-+    total_val = d_amount * (Decimal("1") + d_tax)
-+    return float(total_val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
++    total = d_amount * (Decimal("1") + d_tax)
++    return _round_half_up(total)
 ```
 
 ## Notes
 
-- baseline tests: 7 failed, 14 passed in 0.18s
+- baseline tests: 7 failed, 14 passed in 0.26s
 - 6 pre-existing failure(s) remain from unrelated tickets: ['tests/test_cart.py::test_adding_same_sku_accumulates_quantity', 'tests/test_cart.py::test_adding_same_sku_uses_latest_price', 'tests/test_inventory.py::test_low_stock_lists_skus_at_or_below_threshold_sorted', 'tests/test_inventory.py::test_low_stock_empty_when_all_above_threshold', 'tests/test_inventory.py::test_low_stock_rejects_negative_threshold', 'tests/test_inventory.py::test_needs_reorder']
 - localization vs ground truth: gold=['shopcalc/pricing.py'] top5_files=['shopcalc/pricing.py', 'shopcalc/cart.py', 'shopcalc/shipping.py', 'shopcalc/reports.py', 'shopcalc/inventory.py'] hit=['shopcalc/pricing.py']
